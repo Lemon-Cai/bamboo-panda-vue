@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bamboo Panda Vue</title>
+    <style>
+      :root {
+        color: #21382c;
+        background: #edf4ea;
+        font-family: system-ui, sans-serif;
+        --bamboo-panda-size: clamp(82px, 12vw, 144px);
+      }
+      body { margin: 0; }
+      main {
+        box-sizing: border-box;
+        max-width: 720px;
+        margin: 9vh auto 0;
+        padding: 24px;
+      }
+      h1 { margin: 0; letter-spacing: -.04em; font-size: clamp(2rem, 7vw, 4rem); }
+      p { max-width: 33rem; color: #4b6257; }
+      section { margin-block: 30px; }
+      h2 { margin: 0 0 12px; font-size: 1rem; }
+      .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+      .choices button {
+        min-height: 44px;
+        padding: 5px 15px;
+        border: 1px solid #bfd4c5;
+        border-radius: 24px;
+        color: #21382c;
+        background: #f9fdfb;
+        font: inherit;
+        cursor: pointer;
+      }
+      .choices button:hover { background: #dbeedf; }
+      .choices button:focus-visible { outline: 2px solid #316f58; outline-offset: 2px; }
+      .choices button:disabled { cursor: default; opacity: .55; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
