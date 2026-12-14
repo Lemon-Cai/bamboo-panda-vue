@@ -1,6 +1,6 @@
 {
   "name": "bamboo-panda-vue",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Animated, draggable panda companion for Vue 3 with optional SQLBot integration",
   "type": "module",
   "license": "UNLICENSED",
@@ -17,7 +17,8 @@
   "files": ["dist"],
   "scripts": {
     "dev": "vite --open /demo/",
-    "build": "vite build"
+    "build": "vite build && npm run build:browser",
+    "build:browser": "vite build --mode browser && node -e \"require('node:fs').copyFileSync('node_modules/vue/LICENSE', 'dist/browser/LICENSE.vue')\""
   },
   "peerDependencies": {
     "vue": "^3.5.0"

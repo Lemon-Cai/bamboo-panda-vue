@@ -10,7 +10,18 @@
 npm install git+https://github.com/Lemon-Cai/bamboo-panda-vue.git
 ```
 
-也可以用 `#<commit-sha>` 固定到某次提交，或者用 `npm install ./bamboo-panda-vue-0.1.0.tgz` 安装本地包。
+也可以用 `#<commit-sha>` 固定到某次提交，或者用 `npm install ./bamboo-panda-vue-0.2.0.tgz` 安装本地包。
+
+## 在 HTML 中接入 SQLBot
+
+将 `dist/browser/` 中的文件发布到网站的静态资源目录，例如 `/vendor/bamboo-panda/`。浏览器版内含 Vue 运行时，加载时会挂载熊猫。将示例地址替换为 SQLBot 生成的浮窗嵌入地址。可通过 `data-storage-key` 指定保存位置和动作设置的键。
+
+```html
+<link rel="stylesheet" href="/vendor/bamboo-panda/style.css">
+<script defer src="/vendor/bamboo-panda/bamboo-panda.js"
+  data-sqlbot-source="https://sqlbot.example.com/assistant.js?id=应用ID"
+  data-storage-key="my-site.sqlbot-pet"></script>
+```
 
 ## 在组件中使用
 
@@ -81,4 +92,4 @@ npm run build
 npm pack
 ```
 
-开发服务打开 `/demo/` 试玩。更新插件时，重新构建并提交 `dist/index.js` 和 `dist/style.css`，让 Git 安装直接使用构建产物。熊猫图片由 ImageGen 生成。动作交互参考 [蓝鲸女仆桌宠](https://github.com/yuxino/dsh-blue-whale-maid)。
+开发服务打开 `/demo/` 试玩。`npm run build` 同时生成 Vue 安装包使用的 `dist/index.js`、`dist/style.css` 和 HTML 使用的 `dist/browser/`。更新插件时，将这些产物与源码一起提交。熊猫图片由 ImageGen 生成。动作交互参考 [蓝鲸女仆桌宠](https://github.com/yuxino/dsh-blue-whale-maid)。
